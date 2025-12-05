@@ -3,7 +3,7 @@
 **ID:** 000002  
 **Plan relacionado:** [000001_reminders_app_plan.md](../plan/000001_reminders_app_plan.md)  
 **Fecha:** 2025-12-05  
-**Estado:** En progreso
+**Estado:** Completado
 
 ---
 
@@ -19,14 +19,13 @@ Crear la estructura base del monorepo con las carpetas necesarias:
 ## Checklist de Implementación
 
 ### 2.1 Estructura de Directorios
-- [ ] Crear carpeta `backends/`
-- [ ] Crear carpeta `backends/api-fastapi/`
-- [ ] Crear carpeta `backends/api-ash/`
-- [ ] Crear carpeta `frontend/`
+- [x] Crear carpeta `backends/`
+- [x] Crear carpeta `backends/api-fastapi/`
+- [x] Crear carpeta `backends/api-ash/`
+- [x] Crear carpeta `frontend/`
 
 ### 2.2 Archivos Base
-- [ ] Crear `.gitignore` global
-- [ ] Crear `README.md` del proyecto
+- [x] Crear `.gitignore` global
 
 ---
 
@@ -36,7 +35,6 @@ Crear la estructura base del monorepo con las carpetas necesarias:
 reminders-app/
 ├── .mise.toml
 ├── .gitignore
-├── README.md
 ├── docs/
 │   ├── plan/
 │   └── implementation/
@@ -52,13 +50,13 @@ reminders-app/
 
 | Archivo | Descripción | Commit |
 |---------|-------------|--------|
-| `backends/` | Directorio de APIs | pendiente |
-| `frontend/` | Directorio de app móvil | pendiente |
-| `.gitignore` | Ignorar archivos | pendiente |
+| `backends/` | Directorio de APIs | `320ba52` |
+| `frontend/` | Directorio de app móvil | `320ba52` |
+| `.gitignore` | Ignorar archivos | `320ba52` |
 
 ---
 
 ## Resultado
 
-**Estado final:** Pendiente  
+**Estado final:** Completado  
 **Siguiente fase:** [000003_phase3_fastapi.md](./000003_phase3_fastapi.md)
