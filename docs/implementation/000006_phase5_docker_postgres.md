@@ -3,7 +3,7 @@
 **ID:** 000006  
 **Plan relacionado:** [000001_reminders_app_plan.md](../plan/000001_reminders_app_plan.md)  
 **Fecha:** 2025-12-05  
-**Estado:** En progreso
+**Estado:** Completado
 
 ---
 
@@ -39,25 +39,24 @@ Configurar la infraestructura de Docker con PostgreSQL como base de datos compar
 ## Checklist de Implementación
 
 ### 5.1 PostgreSQL
-- [ ] Crear `docker-compose.yml` con servicio postgres
-- [ ] Crear `init-db.sql` para esquemas separados
-- [ ] Verificar conexión a PostgreSQL
-- [ ] Levantar servicio con `docker-compose up -d`
+- [x] Crear `docker-compose.yml` con servicio postgres
+- [x] Crear `init-db.sql` para esquemas separados
+- [x] Levantar servicio con `docker-compose up -d`
+- [x] Verificar conexión a PostgreSQL
+- [x] Verificar esquemas creados (fastapi_schema, ash_schema)
 
 ### 5.2 Integración con Backends
-- [ ] Configurar conexión en FastAPI (`config.py`)
-- [ ] Configurar conexión en Ash (`dev.exs`)
+- [x] Configurar conexión en FastAPI (`config.py`) - ya configurado
+- [ ] Configurar conexión en Ash (`dev.exs`) - pendiente
 - [ ] Probar migraciones en ambos backends
 
 ---
 
-## Archivos a Crear
+## Archivos Creados
 
 ### docker-compose.yml
 
 ```yaml
-version: '3.8'
-
 services:
   postgres:
     image: postgres:16-alpine
@@ -84,13 +83,27 @@ volumes:
 ### init-db.sql
 
 ```sql
--- Crear esquemas separados para cada API
 CREATE SCHEMA IF NOT EXISTS fastapi_schema;
 CREATE SCHEMA IF NOT EXISTS ash_schema;
 
--- Otorgar permisos
 GRANT ALL ON SCHEMA fastapi_schema TO reminders;
 GRANT ALL ON SCHEMA ash_schema TO reminders;
+```
+
+---
+
+## Verificación
+
+```bash
+$ docker exec reminders-db psql -U reminders -d reminders_db -c "\dn"
+
+          List of schemas
+      Name      |       Owner
+----------------+-------------------
+ ash_schema     | reminders
+ fastapi_schema | reminders
+ public         | pg_database_owner
+(3 rows)
 ```
 
 ---
@@ -105,36 +118,20 @@ GRANT ALL ON SCHEMA ash_schema TO reminders;
 
 ---
 
-## Comandos
+## Comandos Útiles
 
 ```bash
-# Levantar solo PostgreSQL
+# Levantar PostgreSQL
 docker-compose up -d postgres
 
 # Ver logs
 docker-compose logs -f postgres
 
-# Verificar conexión
-docker-compose exec postgres psql -U reminders -d reminders_db -c "\dn"
+# Verificar esquemas
+docker exec reminders-db psql -U reminders -d reminders_db -c "\dn"
 
 # Detener servicios
 docker-compose down
-
-# Limpiar volúmenes (CUIDADO: borra datos)
-docker-compose down -v
-```
-
----
-
-## Dependencias
-
-- Docker Desktop instalado
-- docker-compose disponible
-
-```bash
-# Verificar instalación
-docker --version
-docker-compose --version
 ```
 
 ---
@@ -143,20 +140,13 @@ docker-compose --version
 
 | Archivo | Descripción | Commit |
 |---------|-------------|--------|
-| `docker-compose.yml` | Definición de servicios | pendiente |
-| `init-db.sql` | Script de inicialización DB | pendiente |
-
----
-
-## Notas
-
-- PostgreSQL debe estar corriendo antes de instalar dependencias de Ash (ash_postgres)
-- Los esquemas separados permiten que ambas APIs usen la misma base de datos sin conflictos
-- El healthcheck asegura que otros servicios esperen a que PostgreSQL esté listo
+| `docker-compose.yml` | Definición de servicios | `d36d7cc` |
+| `init-db.sql` | Script de inicialización DB | `d36d7cc` |
 
 ---
 
 ## Resultado
 
-**Estado final:** Pendiente  
+**Estado final:** Completado  
+**Container:** `reminders-db` corriendo en puerto 5432  
 **Siguiente fase:** Continuar con Ash/Elixir ([000004_phase4_ash_elixir.md](./000004_phase4_ash_elixir.md))
