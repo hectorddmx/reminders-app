@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+_build/
+deps/
+
+# Build outputs
+dist/
+build/
+target/
+*.egg-info/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+
+# Tauri
+frontend/*/src-tauri/target/
+
+# Python
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Elixir
+*.ez
+erl_crash.dump
+
+# Mise
+.mise.local.toml
