@@ -1,0 +1,10 @@
+[tools]
+python = "3.12"
+erlang = "27"
+elixir = "1.17"
+node = "22"
+rust = "latest"
+
+[env]
+PROJECT_NAME = "reminders-app"
+DATABASE_URL = "postgresql://reminders:reminders_secret@localhost:5432/reminders_db"
