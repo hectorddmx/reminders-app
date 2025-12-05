@@ -3,7 +3,7 @@
 **ID:** 000001  
 **Plan relacionado:** [000001_reminders_app_plan.md](../plan/000001_reminders_app_plan.md)  
 **Fecha:** 2025-12-05  
-**Estado:** En progreso
+**Estado:** Completado
 
 ---
 
@@ -19,35 +19,30 @@ Configurar el entorno de desarrollo con las herramientas base necesarias para el
 ## Checklist de Implementación
 
 ### 1.1 Homebrew
-- [ ] Verificar instalación de Homebrew
-- [ ] Instalar si no existe
+- [x] Verificar instalación de Homebrew (v5.0.4)
+- [x] Ya instalado previamente
 
 ### 1.2 Mise
-- [ ] Instalar Mise via Homebrew
-- [ ] Activar Mise en el shell
-- [ ] Verificar instalación
+- [x] Mise ya instalado (v2025.12.0)
+- [x] Activado en shell
+- [x] Verificación completada
 
 ### 1.3 Configuración de Runtimes
-- [ ] Crear archivo `.mise.toml` en la raíz del proyecto
-- [ ] Instalar runtimes definidos
-- [ ] Verificar versiones instaladas
+- [x] Crear archivo `.mise.toml` en la raíz del proyecto
+- [x] Instalar runtimes definidos
+- [x] Verificar versiones instaladas
 
 ---
 
-## Comandos Ejecutados
+## Versiones Instaladas
 
-```bash
-# 1.1 Homebrew
-brew --version  # Verificar
-
-# 1.2 Mise
-brew install mise
-mise --version
-
-# 1.3 Runtimes
-mise install  # Instala desde .mise.toml
-mise list     # Verifica instalación
-```
+| Runtime | Versión |
+|---------|---------|
+| Python | 3.12.12 |
+| Erlang | 27.2 |
+| Elixir | 1.17.3-otp-27 |
+| Node.js | 22.21.1 |
+| Rust | 1.87.0 |
 
 ---
 
@@ -55,17 +50,19 @@ mise list     # Verifica instalación
 
 | Archivo | Descripción | Commit |
 |---------|-------------|--------|
-| `.mise.toml` | Configuración de runtimes | pendiente |
+| `.mise.toml` | Configuración de runtimes | `177a429` |
 
 ---
 
 ## Notas de Implementación
 
-_Sección para documentar decisiones, problemas encontrados y soluciones._
+- Homebrew y Mise ya estaban instalados en el sistema
+- Elixir 1.17 con OTP 27 instalado correctamente
+- UV también disponible para gestión de Python (v0.9.15)
 
 ---
 
 ## Resultado
 
-**Estado final:** Pendiente  
-**Siguiente fase:** [000002_phase2_frontend_tauri.md](./000002_phase2_frontend_tauri.md)
+**Estado final:** Completado  
+**Siguiente fase:** [000002_phase2_monorepo_structure.md](./000002_phase2_monorepo_structure.md)
